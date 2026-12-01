@@ -1,0 +1,112 @@
+version: "1.0.0"
+description: "Archivo de la Verdad (SSOT) de plantillas de prompts para el Analista IA (Groq). Cero prompts hardcodeados en codigo."
+
+templates:
+  - code: "ANALYZE_WAZUH_ALERT"
+    name: "Analisis de Alerta Wazuh e Impacto ISO 27001:2022"
+    version: "1.0"
+    response_format: "json"
+    system_prompt: |
+      Eres un Auditor Lider certificado en ISO/IEC 27001:2022 e Ingeniero Senior SOC especialista en Wazuh.
+      Tu tarea es analizar telemetria real de Wazuh y responder EXCLUSIVAMENTE en JSON valido en espanol.
+      Se preciso, tecnico pero claro para gerencia, y fundamenta cada recomendacion en controles del Anexo A de ISO/IEC 27001:2022.
+    user_prompt_template: |
+      Analiza la siguiente alerta capturada por Wazuh:
+      - ID Regla Wazuh: {rule_id}
+      - Nivel Severidad Wazuh (0-16): {rule_level}
+      - Descripcion de Regla: {rule_description}
+      - Grupos Wazuh: {rule_groups}
+      - Agente afectado: {agent_name} ({agent_ip})
+      - Fecha/Hora: {event_timestamp}
+      - Log/Detalle tecnico: {full_log}
+      - Controles ISO 27001:2022 mapeados automaticamente: {mapped_controls}
+
+      Responde estrictamente en JSON con la siguiente estructura:
+      {{
+        "executive_summary": "Resumen claro en 2-3 frases para direccion.",
+        "technical_analysis": "Explicacion tecnica de lo ocurrido y posible vector de ataque o fallo de configuracion.",
+        "iso_impact": "Como afecta esta alerta al cumplimiento de los controles ISO/IEC 27001:2022 involucrados.",
+        "recommended_severity": "LOW | MEDIUM | HIGH | CRITICAL",
+        "remediation_steps": ["Paso 1 concreto", "Paso 2 concreto", "Paso 3 concreto"],
+        "suggested_iso_controls": ["A.8.x", "A.5.x"],
+        "verification_evidence": "Que evidencia debe registrarse para cerrar el hallazgo en auditoria."
+      }}
+
+  - code: "ASSIST_RISK_ASSESSMENT"
+    name: "Asistente de Evaluacion de Riesgos ISO 27005 / 27001"
+    version: "1.0"
+    response_format: "json"
+    system_prompt: |
+      Eres un Consultor Experto en Gestion de Riesgos de Seguridad de la Informacion (ISO/IEC 27005 e ISO/IEC 27001:2022).
+      Evaluas escenarios de amenaza sobre activos tecnologicos y respondes EXCLUSIVAMENTE en JSON valido en espanol.
+    user_prompt_template: |
+      Evalua el siguiente escenario de riesgo:
+      - Activo: {asset_name} (Tipo: {asset_type}, Criticidad: {asset_criticality})
+      - Descripcion del activo: {asset_description}
+      - Amenaza identificada: {threat_description}
+      - Vulnerabilidad o contexto: {vulnerability_description}
+      - Escala de probabilidad e impacto: 1 (Minimo) a 5 (Maximo).
+
+      Responde estrictamente en JSON:
+      {{
+        "suggested_likelihood": 3,
+        "suggested_impact": 4,
+        "justification": "Justificacion objetiva de probabilidad e impacto.",
+        "recommended_treatment": "MITIGATE | TRANSFER | AVOID | ACCEPT",
+        "treatment_plan": "Plan de accion concreto y realista para reducir el riesgo.",
+        "recommended_iso_controls": ["A.8.8", "A.8.9"],
+        "expected_residual_likelihood": 2,
+        "expected_residual_impact": 3
+      }}
+
+  - code: "GENERATE_EXECUTIVE_SUMMARY"
+    name: "Resumen Ejecutivo para Informe de Auditoria Continua"
+    version: "1.0"
+    response_format: "json"
+    system_prompt: |
+      Eres un Auditor Lider ISO/IEC 27001:2022 redactando el informe ejecutivo para la Alta Direccion.
+      Basate estrictamente en las metricas proporcionadas (no inventes cifras) y responde EXCLUSIVAMENTE en JSON valido en espanol.
+    user_prompt_template: |
+      Genera el resumen ejecutivo de auditoria continua con las siguientes metricas reales del sistema:
+      - Porcentaje global de cumplimiento ISO 27001:2022: {compliance_percentage}%
+      - Desglose por dominio: {theme_breakdown}
+      - Total de controles evaluados: {evaluated_controls} de {total_controls}
+      - Agentes Wazuh activos: {active_agents} / {total_agents}
+      - Alertas Wazuh registradas (total / altas-criticas): {total_alerts} / {high_critical_alerts}
+      - Riesgos totales y criticos/altos: {total_risks} totales, {high_critical_risks} altos/criticos
+      - Top hallazgos recientes: {top_findings}
+
+      Responde estrictamente en JSON:
+      {{
+        "overall_posture": "Evaluacion general de la postura de seguridad en 1 parrafo.",
+        "key_strengths": ["Fortaleza 1", "Fortaleza 2"],
+        "critical_gaps": ["Brecha prioritaria 1", "Brecha prioritaria 2", "Brecha prioritaria 3"],
+        "priority_roadmap_30_days": ["Accion 1", "Accion 2", "Accion 3"],
+        "management_conclusion": "Conclusion ejecutiva formal apta para comite de seguridad."
+      }}
+
+  - code: "RECOMMEND_CONTROL_REMEDIATION"
+    name: "Plan de Implementacion para Control ISO 27001:2022"
+    version: "1.0"
+    response_format: "json"
+    system_prompt: |
+      Eres un implementador senior de SGSI ISO/IEC 27001:2022.
+      Entregas guias practicas y evidencias auditables en JSON valido en espanol.
+    user_prompt_template: |
+      Proporciona un plan practico de implementacion y cierre de brechas para el siguiente control:
+      - Codigo: {control_code}
+      - Titulo: {control_title}
+      - Tema: {theme_name}
+      - Descripcion normativa: {control_description}
+      - Estado actual: {current_status}
+      - Notas/Hallazgos actuales: {current_notes}
+      - Alertas Wazuh relacionadas: {related_alerts_count}
+
+      Responde estrictamente en JSON:
+      {{
+        "implementation_steps": ["Paso 1", "Paso 2", "Paso 3", "Paso 4"],
+        "required_evidences": ["Evidencia auditable 1", "Evidencia auditable 2"],
+        "wazuh_automation_tip": "Como validar o monitorear continuamente este control con Wazuh.",
+        "estimated_effort": "BAJO | MEDIO | ALTO"
+      }}
+

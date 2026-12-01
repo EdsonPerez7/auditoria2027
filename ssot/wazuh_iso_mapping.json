@@ -1,0 +1,133 @@
+{
+  "version": "1.0.0",
+  "description": "Archivo de la Verdad (SSOT) para el mapeo dinamico de alertas y grupos de Wazuh hacia controles ISO/IEC 27001:2022 Anexo A.",
+  "mapping_rules": [
+    {
+      "code": "WZ_AUTH_FAIL",
+      "name": "Fallos de autenticacion y fuerza bruta",
+      "wazuh_group": "authentication_failed",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.5.15", "A.8.5", "A.8.15"],
+      "compliance_impact": "DEGRADE",
+      "description": "Intentos fallidos de autenticacion o fuerza bruta que evidencian ataques o controles debiles de acceso."
+    },
+    {
+      "code": "WZ_SSH_EVENTS",
+      "name": "Eventos criticos SSH",
+      "wazuh_group": "sshd",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.8.5", "A.8.20", "A.8.15"],
+      "compliance_impact": "DEGRADE",
+      "description": "Actividad anomala o accesos fallidos en el servicio SSH."
+    },
+    {
+      "code": "WZ_PAM_AUTH",
+      "name": "Eventos de autenticacion PAM / Sudo",
+      "wazuh_group": "pam",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.5.15", "A.8.2", "A.8.5"],
+      "compliance_impact": "DEGRADE",
+      "description": "Uso de privilegios elevados o errores en modulos de autenticacion PAM."
+    },
+    {
+      "code": "WZ_SUDO_PRIV",
+      "name": "Escalamiento y uso de privilegios sudo",
+      "wazuh_group": "sudo",
+      "min_rule_level": 3,
+      "iso_control_codes": ["A.8.2", "A.8.15", "A.8.16"],
+      "compliance_impact": "MONITOR",
+      "description": "Auditoria de ejecucion de comandos con privilegios administrativos."
+    },
+    {
+      "code": "WZ_FIM_SYSCHECK",
+      "name": "Integridad de archivos (FIM / Syscheck)",
+      "wazuh_group": "syscheck",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.8.9", "A.8.15", "A.8.32"],
+      "compliance_impact": "DEGRADE",
+      "description": "Modificacion, creacion o eliminacion no autorizada de archivos criticos del sistema."
+    },
+    {
+      "code": "WZ_SCA_HARDENING",
+      "name": "Evaluacion de configuracion segura (SCA / CIS)",
+      "wazuh_group": "sca",
+      "min_rule_level": 3,
+      "iso_control_codes": ["A.8.9", "A.8.8", "A.5.36"],
+      "compliance_impact": "DEGRADE",
+      "description": "Desviaciones respecto a lineas base de endurecimiento CIS Benchmark."
+    },
+    {
+      "code": "WZ_VULN_DETECTOR",
+      "name": "Deteccion de vulnerabilidades CVE",
+      "wazuh_group": "vulnerability-detector",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.8.8", "A.8.19"],
+      "compliance_impact": "DEGRADE",
+      "description": "Paquetes o software con vulnerabilidades conocidas detectadas por Wazuh."
+    },
+    {
+      "code": "WZ_ROOTCHECK",
+      "name": "Deteccion de rootkits y anomalias de host",
+      "wazuh_group": "rootcheck",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.8.7", "A.8.16", "A.8.9"],
+      "compliance_impact": "DEGRADE",
+      "description": "Deteccion de troyanos, rootkits, puertos ocultos o permisos inseguros."
+    },
+    {
+      "code": "WZ_WEB_ATTACK",
+      "name": "Ataques a aplicaciones web (SQLi, XSS, LFI)",
+      "wazuh_group": "web",
+      "min_rule_level": 6,
+      "iso_control_codes": ["A.8.20", "A.8.25", "A.8.28"],
+      "compliance_impact": "DEGRADE",
+      "description": "Intentos de explotacion dirigidos a servidores y aplicaciones web."
+    },
+    {
+      "code": "WZ_FIREWALL_IDS",
+      "name": "Eventos de firewall y perimetro de red",
+      "wazuh_group": "firewall",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.8.20", "A.8.21", "A.8.22"],
+      "compliance_impact": "MONITOR",
+      "description": "Bloqueos o trafico sospechoso detectado en reglas de red/firewall."
+    },
+    {
+      "code": "WZ_MALWARE_YARA",
+      "name": "Deteccion de malware / VirusTotal / YARA",
+      "wazuh_group": "malware",
+      "min_rule_level": 7,
+      "iso_control_codes": ["A.8.7", "A.5.24", "A.5.25"],
+      "compliance_impact": "DEGRADE",
+      "description": "Presencia de archivos maliciosos o indicadores de compromiso."
+    },
+    {
+      "code": "WZ_USER_ACCOUNT",
+      "name": "Gestion de cuentas de usuario y grupos",
+      "wazuh_group": "adduser",
+      "min_rule_level": 5,
+      "iso_control_codes": ["A.5.16", "A.5.18", "A.8.2"],
+      "compliance_impact": "MONITOR",
+      "description": "Creacion, eliminacion o alteracion de cuentas locales del sistema."
+    },
+    {
+      "code": "WZ_DOCKER_AUDIT",
+      "name": "Seguridad de contenedores Docker",
+      "wazuh_group": "docker",
+      "min_rule_level": 3,
+      "iso_control_codes": ["A.8.9", "A.8.16", "A.8.22"],
+      "compliance_impact": "MONITOR",
+      "description": "Eventos de ciclo de vida y seguridad en contenedores Docker."
+    },
+    {
+      "code": "WZ_SYSLOG_GENERAL",
+      "name": "Registro general y monitoreo continuo (Syslog / OSSEC)",
+      "wazuh_group": "ossec",
+      "min_rule_level": 3,
+      "iso_control_codes": ["A.8.15", "A.8.16", "A.5.28"],
+      "compliance_impact": "MONITOR",
+      "description": "Telemetria operativa de agentes y eventos de auditoria continua."
+    }
+  ]
+}
+

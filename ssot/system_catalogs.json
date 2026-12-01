@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "description": "Archivo de la Verdad (SSOT) de catalogos base del sistema para garantizar cero hardcoding y 3FN.",
+  "roles": [
+    {
+      "code": "ADMIN",
+      "name": "Administrador del SGSI",
+      "description": "Control total de configuracion, usuarios, integracion Wazuh y gestion de auditorias."
+    },
+    {
+      "code": "AUDITOR",
+      "name": "Auditor ISO 27001",
+      "description": "Evalua controles, registra evidencias, analiza alertas Wazuh con IA y emite informes."
+    },
+    {
+      "code": "RISK_OWNER",
+      "name": "Responsable de Riesgos",
+      "description": "Gestiona inventario de activos, matriz de riesgos y planes de tratamiento."
+    },
+    {
+      "code": "VIEWER",
+      "name": "Consultor / Alta Direccion",
+      "description": "Acceso de solo lectura a dashboards ejecutivos y descarga de informes de auditoria."
+    }
+  ],
+  "compliance_statuses": [
+    {
+      "code": "COMPLIANT",
+      "label": "Cumple",
+      "weight": 1.0,
+      "color_hex": "#16A34A",
+      "display_order": 1
+    },
+    {
+      "code": "PARTIAL",
+      "label": "Cumplimiento Parcial",
+      "weight": 0.5,
+      "color_hex": "#EAB308",
+      "display_order": 2
+    },
+    {
+      "code": "NON_COMPLIANT",
+      "label": "No Cumple",
+      "weight": 0.0,
+      "color_hex": "#DC2626",
+      "display_order": 3
+    },
+    {
+      "code": "NOT_EVALUATED",
+      "label": "Sin Evaluar",
+      "weight": 0.0,
+      "color_hex": "#64748B",
+      "display_order": 4
+    },
+    {
+      "code": "NOT_APPLICABLE",
+      "label": "No Aplica (SoA)",
+      "weight": null,
+      "color_hex": "#94A3B8",
+      "display_order": 5
+    }
+  ],
+  "asset_types": [
+    { "code": "SERVER", "name": "Servidor / Infraestructura", "description": "Servidores fisicos, virtuales o instancias cloud." },
+    { "code": "DATABASE", "name": "Base de Datos", "description": "Motores relacionales, NoSQL y repositorios de datos criticos." },
+    { "code": "WEB_APP", "name": "Aplicacion Web / API", "description": "Servicios web, portales y microservicios." },
+    { "code": "NETWORK", "name": "Red / Perimetro", "description": "Firewalls, tuneles, balanceadores y switches." },
+    { "code": "ENDPOINT", "name": "Estacion de Trabajo / Endpoint", "description": "Equipos de usuarios y dispositivos corporativos." },
+    { "code": "INFORMATION", "name": "Activo de Informacion", "description": "Documentos, politicas, respaldos y secretos." }
+  ],
+  "asset_criticalities": [
+    { "code": "LOW", "label": "Baja", "score": 1, "color_hex": "#22C55E" },
+    { "code": "MEDIUM", "label": "Media", "score": 2, "color_hex": "#EAB308" },
+    { "code": "HIGH", "label": "Alta", "score": 3, "color_hex": "#F97316" },
+    { "code": "CRITICAL", "label": "Critica", "score": 4, "color_hex": "#EF4444" }
+  ],
+  "alert_severities": [
+    { "code": "LOW", "label": "Baja", "min_wazuh_level": 0, "max_wazuh_level": 6, "color_hex": "#3B82F6" },
+    { "code": "MEDIUM", "label": "Media", "min_wazuh_level": 7, "max_wazuh_level": 11, "color_hex": "#EAB308" },
+    { "code": "HIGH", "label": "Alta", "min_wazuh_level": 12, "max_wazuh_level": 14, "color_hex": "#F97316" },
+    { "code": "CRITICAL", "label": "Critica", "min_wazuh_level": 15, "max_wazuh_level": 16, "color_hex": "#DC2626" }
+  ]
+}
+

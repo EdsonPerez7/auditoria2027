@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "standard_reference": "ISO/IEC 27005:2022",
+  "formula": "likelihood_score * impact_score",
+  "likelihood_scale": [
+    { "score": 1, "code": "RARE", "label": "Muy Baja (Rara)", "description": "Puede ocurrir solo en circunstancias excepcionales (<1 vez cada 5 anos)." },
+    { "score": 2, "code": "UNLIKELY", "label": "Baja (Improbable)", "description": "Podria ocurrir alguna vez (1 vez cada 2-5 anos)." },
+    { "score": 3, "code": "POSSIBLE", "label": "Media (Posible)", "description": "Puede ocurrir de forma moderada (1 vez al ano)." },
+    { "score": 4, "code": "LIKELY", "label": "Alta (Probable)", "description": "Ocurrira probablemente en la mayoria de circunstancias (varias veces al ano)." },
+    { "score": 5, "code": "ALMOST_CERTAIN", "label": "Muy Alta (Casi Segura)", "description": "Se espera que ocurra frecuentemente (mensual o semanal)." }
+  ],
+  "impact_scale": [
+    { "score": 1, "code": "NEGLIGIBLE", "label": "Insignificante", "description": "Sin impacto operativo ni perdida de confidencialidad/integridad relevante." },
+    { "score": 2, "code": "MINOR", "label": "Menor", "description": "Interrupcion leve y recuperable; afectacion limitada a un proceso interno." },
+    { "score": 3, "code": "MODERATE", "label": "Moderado", "description": "Degradacion de servicios clave o exposicion parcial de datos internos." },
+    { "score": 4, "code": "MAJOR", "label": "Mayor", "description": "Indisponibilidad prolongada, fuga de datos sensibles o sancion regulatoria." },
+    { "score": 5, "code": "CATASTROPHIC", "label": "Catastrofico", "description": "Paralisis total del negocio, compromiso masivo de datos o incumplimiento legal grave." }
+  ],
+  "risk_levels": [
+    {
+      "code": "LOW",
+      "label": "Bajo",
+      "min_score": 1,
+      "max_score": 4,
+      "color_hex": "#22C55E",
+      "sla_days": 90,
+      "action_guidance": "Aceptable bajo monitoreo periodico y controles estandar."
+    },
+    {
+      "code": "MEDIUM",
+      "label": "Medio",
+      "min_score": 5,
+      "max_score": 9,
+      "color_hex": "#EAB308",
+      "sla_days": 45,
+      "action_guidance": "Requiere plan de mitigacion programado y revision trimestral."
+    },
+    {
+      "code": "HIGH",
+      "label": "Alto",
+      "min_score": 10,
+      "max_score": 15,
+      "color_hex": "#F97316",
+      "sla_days": 15,
+      "action_guidance": "Prioridad alta: implementar controles compensatorios y seguimiento semanal."
+    },
+    {
+      "code": "CRITICAL",
+      "label": "Critico",
+      "min_score": 16,
+      "max_score": 25,
+      "color_hex": "#DC2626",
+      "sla_days": 3,
+      "action_guidance": "Accion inmediata obligatoria con escalamiento a Alta Direccion."
+    }
+  ],
+  "risk_treatments": [
+    {
+      "code": "MITIGATE",
+      "label": "Mitigar (Modificar)",
+      "description": "Aplicar controles del Anexo A ISO/IEC 27001:2022 para reducir probabilidad o impacto."
+    },
+    {
+      "code": "TRANSFER",
+      "label": "Transferir (Compartir)",
+      "description": "Trasladar parte del riesgo mediante seguros ciberneticos, SLAs o terceros."
+    },
+    {
+      "code": "AVOID",
+      "label": "Evitar",
+      "description": "Eliminar la actividad, servicio o tecnologia que origina el riesgo."
+    },
+    {
+      "code": "ACCEPT",
+      "label": "Aceptar (Retener)",
+      "description": "Asumir formalmente el riesgo residual cuando esta dentro del apetito de riesgo."
+    }
+  ]
+}
+

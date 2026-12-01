@@ -1,0 +1,52 @@
+services:
+  auditoria_postgres:
+    image: postgres:16-alpine
+    container_name: auditoria_postgres
+    hostname: auditoria_postgres
+    restart: unless-stopped
+    mem_limit: ${POSTGRES_MEM_LIMIT:-512m}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - auditoria_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - auditoria_net
+
+  auditoria_backend:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    container_name: auditoria_backend
+    hostname: auditoria_backend
+    restart: unless-stopped
+    mem_limit: ${BACKEND_MEM_LIMIT:-512m}
+    env_file:
+      - ../../.env
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8090}:${BACKEND_PORT:-8090}"
+    depends_on:
+      auditoria_postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:${BACKEND_PORT:-8090}/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - auditoria_net
+
+networks:
+  auditoria_net:
+    external: true
+    name: ${DOCKER_NETWORK:-auditoria_net}
+
+volumes:
+  auditoria_pg_data:
+

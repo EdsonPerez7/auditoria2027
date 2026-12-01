@@ -1,0 +1,36 @@
+# Environment & Secrets (ZERO HARDCODING POLICY)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.crt
+config/wazuh_indexer_ssl_certs/*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js / Cloudflare
+node_modules/
+.next/
+out/
+dist/
+build/
+.wrangler/
+.vercel/
+*.tsbuildinfo
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
