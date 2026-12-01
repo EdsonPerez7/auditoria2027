@@ -130,7 +130,7 @@ erDiagram
 
 ## 2. Arquitectura de Despliegue (Oracle Cloud + Cloudflare)
 
-Para convivir de forma segura con los servicios actuales del servidor Oracle (`rentibot-agent`, `brainglaciares_api`, `okapy_*`), nuestro stack corre completamente aislado en una red Docker dedicada (`auditoria_net`) con puertos libres y límites estrictos de RAM:
+Para convivir de forma segura con otros servicios alojados en el mismo servidor Oracle, nuestro stack corre completamente aislado en una red Docker dedicada (`auditoria_net`) con puertos libres y límites estrictos de RAM:
 
 | Componente | Ubicación | Puerto Interno / Host | Límite de Memoria |
 | :--- | :--- | :--- | :--- |
@@ -138,7 +138,7 @@ Para convivir de forma segura con los servicios actuales del servidor Oracle (`r
 | **Wazuh Manager (`4.14.9` ARM64)** | Oracle Cloud (Docker) | `55000` (API solo `127.0.0.1`), `1514/1515` (Agentes) | `1.5G` |
 | **Wazuh Dashboard (`4.14.9` ARM64)** | Oracle Cloud (Docker) | `5601` (solo `127.0.0.1:5601`) | `1G` |
 | **Wazuh Agent de Demostración** | Oracle Cloud (Contenedor Ubuntu/Agente) | Conectado por red interna al Manager | `256M` |
-| **PostgreSQL 16 (Normalizado 3FN)** | Oracle Cloud (Docker) | `5432` solo red Docker (sin colisión con `okapy_postgres`) | `512M` |
+| **PostgreSQL 16 (Normalizado 3FN)** | Oracle Cloud (Docker) | `5432` solo red Docker (aislado en `auditoria_net`) | `512M` |
 | **Backend API (FastAPI Clean+MVC)** | Oracle Cloud (Docker) | `127.0.0.1:8090` → expuesto vía `cloudflared` | `512M` |
 | **Frontend Web (Next.js/React)** | **Cloudflare Pages** (`*.pages.dev`) | HTTPS nativo Cloudflare | Edge / Estático |
 
@@ -190,7 +190,7 @@ Auditoria/
 
 ### Fase 0 — Infraestructura Base y Despliegue de Wazuh ARM64 (Día 1 — Mañana)
 **Objetivo:** Tener Wazuh 4.14.9 corriendo estable en Oracle Cloud con certificados TLS, API operativa y un agente activo generando telemetría real.
-1. Crear directorio `/home/ubuntu/auditoria-platform/wazuh` en Oracle Cloud.
+1. Crear directorio de trabajo para Wazuh en el servidor Oracle Cloud (ej. `<DEPLOY_DIR>/wazuh`).
 2. Descargar configuración oficial de `wazuh/wazuh-docker` (`v4.14.9`) y parametrizar credenciales/puertos en `.env` (sin contraseñas hardcodeadas en `docker-compose.yml`).
 3. Aplicar límites de memoria (`-Xms1g -Xmx1g` para Indexer, `mem_limit` en contenedores) y enlazar puertos sensibles solo a `127.0.0.1`.
 4. Generar certificados TLS con `wazuh/wazuh-certs-generator:0.0.5` (nativo ARM64).

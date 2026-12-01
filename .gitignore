@@ -1,11 +1,25 @@
 # Environment & Secrets (ZERO HARDCODING POLICY)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!frontend/.env.production
+.dev.vars
+.dev.vars.*
 *.key
 *.pem
 *.crt
-config/wazuh_indexer_ssl_certs/*
+*.p12
+*.pfx
+*.jks
+**/wazuh_indexer_ssl_certs/*
+infra/wazuh/config/wazuh_indexer/internal_users.yml
+infra/wazuh/config/wazuh_dashboard/wazuh.yml
+
+# Local DBs & SQL dumps
+*.db
+*.sqlite
+*.sqlite3
+*.sql
 
 # Python
 __pycache__/
