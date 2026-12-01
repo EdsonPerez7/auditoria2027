@@ -38,8 +38,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
-      <aside className="flex w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
+    <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900">
+      <aside className="flex h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
         <div className="border-b border-slate-200 px-5 py-4">
           <div className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
             ISO/IEC 27001:2022
@@ -50,7 +50,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div className="mt-0.5 text-xs text-slate-500">{appConfig.organization}</div>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = item.id === activeSection;
@@ -72,7 +72,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           })}
         </nav>
 
-        <div className="border-t border-slate-200 p-3">
+        <div className="shrink-0 border-t border-slate-200 bg-white p-3">
           <div className="px-2 py-1.5">
             <div className="truncate text-xs font-semibold text-slate-900">{user.full_name}</div>
             <div className="truncate font-mono text-[11px] text-slate-500">{user.role_name}</div>
@@ -88,8 +88,8 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 items-center justify-between border-b border-slate-200 bg-white px-6">
+      <div className="flex h-screen min-w-0 flex-1 flex-col overflow-hidden">
+        <header className="flex h-14 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-6">
           <div className="flex items-center gap-3">
             <h1 className="text-sm font-semibold text-slate-900">{currentNav?.label}</h1>
             <span className="text-slate-300">/</span>
@@ -98,7 +98,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div className="font-mono text-xs text-slate-500">{user.email}</div>
         </header>
 
-        <main className="flex-1 p-6">
+        <main className="flex-1 overflow-y-auto p-6">
           <div className="mx-auto max-w-7xl">{children}</div>
         </main>
       </div>
