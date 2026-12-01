@@ -1,4 +1,4 @@
-/** Vista MVC de los 93 Controles ISO/IEC 27001:2022 (filtros y estados 100% desde catalogo SSOT). */
+/** Vista MVC de los 93 Controles ISO/IEC 27001:2022 usando tokens CSS globales y catalogo SSOT. */
 
 import React, { useEffect, useState } from "react";
 import { Search } from "lucide-react";
@@ -44,23 +44,22 @@ export const IsoControlsView: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Barra de filtros */}
-      <div className="flex flex-wrap items-center gap-3 rounded-md border border-slate-200 bg-white p-3.5">
+      <div className="flex flex-wrap items-center gap-3 rounded-md border border-line bg-surface p-3.5">
         <div className="relative min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-ink-muted" />
           <input
             type="text"
             value={ctrl.search}
             onChange={(e) => ctrl.setSearch(e.target.value)}
             placeholder="Buscar código (ej. A.8.15) o título..."
-            className="w-full rounded-md border border-slate-300 py-1.5 pl-8 pr-3 text-sm focus:border-slate-900 focus:outline-none"
+            className="w-full rounded-md border border-line-strong bg-surface py-1.5 pl-8 pr-3 text-sm text-ink focus:border-brand focus:outline-none"
           />
         </div>
 
         <select
           value={ctrl.themeFilter}
           onChange={(e) => ctrl.setThemeFilter(e.target.value)}
-          className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700"
+          className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink-secondary"
         >
           <option value="">Todos los dominios</option>
           {catalogs?.iso_themes.map((t) => (
@@ -73,7 +72,7 @@ export const IsoControlsView: React.FC = () => {
         <select
           value={ctrl.statusFilter}
           onChange={(e) => ctrl.setStatusFilter(e.target.value)}
-          className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700"
+          className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink-secondary"
         >
           <option value="">Todos los estados</option>
           {catalogs?.compliance_statuses.map((s) => (
@@ -83,33 +82,32 @@ export const IsoControlsView: React.FC = () => {
           ))}
         </select>
 
-        <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700">
+        <label className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary">
           <input
             type="checkbox"
             checked={ctrl.automatableOnly}
             onChange={(e) => ctrl.setAutomatableOnly(e.target.checked)}
-            className="rounded border-slate-300"
+            className="rounded border-line-strong"
           />
           Solo monitoreables con Wazuh
         </label>
 
-        <span className="ml-auto font-mono text-xs text-slate-500 tabular-nums">
+        <span className="ml-auto font-mono text-xs text-ink-muted tabular-nums">
           {ctrl.controls.length} controles
         </span>
       </div>
 
       {ctrl.error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
+        <div className="rounded-md border border-danger-border bg-danger-bg px-4 py-2.5 text-xs text-danger-text">
           {ctrl.error}
         </div>
       )}
 
-      {/* Tabla densa de controles */}
-      <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-md border border-line bg-surface">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-line bg-surface-muted text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 <th className="px-4 py-2.5">Código</th>
                 <th className="px-4 py-2.5">Control Anexo A</th>
                 <th className="px-4 py-2.5">Dominio</th>
@@ -119,24 +117,24 @@ export const IsoControlsView: React.FC = () => {
                 <th className="px-4 py-2.5 text-right">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {ctrl.loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-xs text-slate-500">
+                  <td colSpan={7} className="px-4 py-8 text-center text-xs text-ink-muted">
                     Cargando catálogo ISO/IEC 27001:2022...
                   </td>
                 </tr>
               ) : (
                 ctrl.controls.map((item) => (
-                  <tr key={item.code} className="hover:bg-slate-50/70">
-                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs font-semibold text-slate-900">
+                  <tr key={item.code} className="hover:bg-surface-hover">
+                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs font-semibold text-ink">
                       {item.code}
                     </td>
                     <td className="px-4 py-2.5">
-                      <div className="font-medium text-slate-900">{item.title}</div>
-                      <div className="mt-0.5 line-clamp-1 text-xs text-slate-500">{item.description}</div>
+                      <div className="font-medium text-ink">{item.title}</div>
+                      <div className="mt-0.5 line-clamp-1 text-xs text-ink-muted">{item.description}</div>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-ink-secondary">
                       {item.theme.code}
                     </td>
                     <td className="whitespace-nowrap px-4 py-2.5">
@@ -146,19 +144,19 @@ export const IsoControlsView: React.FC = () => {
                     </td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono text-xs tabular-nums">
                       {item.linked_wazuh_alerts_count > 0 ? (
-                        <span className="font-semibold text-amber-700">{item.linked_wazuh_alerts_count}</span>
+                        <span className="font-semibold text-accent-warning">{item.linked_wazuh_alerts_count}</span>
                       ) : (
-                        <span className="text-slate-400">0</span>
+                        <span className="text-ink-muted">0</span>
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono text-xs text-slate-600 tabular-nums">
+                    <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono text-xs text-ink-secondary tabular-nums">
                       {item.evidence_count}
                     </td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-right">
                       <button
                         type="button"
                         onClick={() => ctrl.openControl(item.code)}
-                        className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-50"
+                        className="rounded border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-hover"
                       >
                         Auditar
                       </button>
@@ -171,7 +169,6 @@ export const IsoControlsView: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal de auditoria del control */}
       <Modal
         open={Boolean(ctrl.selectedControl)}
         onClose={ctrl.closeControl}
@@ -189,20 +186,19 @@ export const IsoControlsView: React.FC = () => {
       >
         {ctrl.selectedControl && (
           <div className="space-y-5">
-            <p className="text-sm text-slate-700">{ctrl.selectedControl.description}</p>
+            <p className="text-sm text-ink-secondary">{ctrl.selectedControl.description}</p>
 
-            {/* Formulario de evaluacion */}
-            <div className="space-y-3 rounded-md border border-slate-200 bg-slate-50 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+            <div className="space-y-3 rounded-md border border-line bg-surface-muted p-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                 Evaluación de Cumplimiento (Declaración de Aplicabilidad)
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">Estado</label>
+                  <label className="block text-xs font-medium text-ink-secondary">Estado</label>
                   <select
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                    className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
                   >
                     {catalogs?.compliance_statuses.map((st) => (
                       <option key={st.code} value={st.code}>
@@ -212,7 +208,7 @@ export const IsoControlsView: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-ink-secondary">
                     Justificación SoA (opcional)
                   </label>
                   <input
@@ -220,17 +216,17 @@ export const IsoControlsView: React.FC = () => {
                     value={editSoa}
                     onChange={(e) => setEditSoa(e.target.value)}
                     placeholder="Justificación de inclusión/exclusión"
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                    className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700">Notas de auditoría</label>
+                <label className="block text-xs font-medium text-ink-secondary">Notas de auditoría</label>
                 <textarea
                   rows={2}
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -238,7 +234,7 @@ export const IsoControlsView: React.FC = () => {
                   type="button"
                   disabled={ctrl.aiLoading}
                   onClick={ctrl.requestAiRecommendation}
-                  className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+                  className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-hover disabled:opacity-50"
                 >
                   {ctrl.aiLoading
                     ? "Generando plan técnico (Groq)..."
@@ -254,7 +250,7 @@ export const IsoControlsView: React.FC = () => {
                       justification_soa: editSoa || undefined,
                     })
                   }
-                  className="rounded-md bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+                  className="rounded-md bg-brand px-4 py-1.5 text-xs font-medium text-brand-text hover:bg-brand-hover disabled:opacity-50"
                 >
                   {ctrl.saving ? "Guardando..." : "Guardar Evaluación"}
                 </button>
@@ -263,28 +259,27 @@ export const IsoControlsView: React.FC = () => {
 
             {ctrl.aiRecommendation && <AiVerdictPanel analysis={ctrl.aiRecommendation} />}
 
-            {/* Evidencias */}
-            <div className="space-y-3 border-t border-slate-200 pt-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+            <div className="space-y-3 border-t border-line pt-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                 Evidencias Auditables ({ctrl.selectedControl.evidences?.length || 0})
               </div>
               {ctrl.selectedControl.evidences && ctrl.selectedControl.evidences.length > 0 ? (
-                <ul className="divide-y divide-slate-100 rounded-md border border-slate-200">
+                <ul className="divide-y divide-line rounded-md border border-line">
                   {ctrl.selectedControl.evidences.map((ev) => (
                     <li key={ev.id} className="px-3.5 py-2.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-slate-900">{ev.title}</span>
-                        <span className="font-mono text-[11px] text-slate-500">
+                        <span className="font-semibold text-ink">{ev.title}</span>
+                        <span className="font-mono text-[11px] text-ink-muted">
                           {new Date(ev.created_at).toLocaleDateString()}
                         </span>
                       </div>
-                      {ev.description && <p className="mt-0.5 text-slate-600">{ev.description}</p>}
+                      {ev.description && <p className="mt-0.5 text-ink-secondary">{ev.description}</p>}
                       {ev.reference_url && (
                         <a
                           href={ev.reference_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-1 inline-block font-mono text-[11px] text-blue-700 underline"
+                          className="mt-1 inline-block font-mono text-[11px] text-brand underline"
                         >
                           {ev.reference_url}
                         </a>
@@ -293,7 +288,7 @@ export const IsoControlsView: React.FC = () => {
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-slate-500">Aún no se registran evidencias para este control.</p>
+                <p className="text-xs text-ink-muted">Aún no se registran evidencias para este control.</p>
               )}
 
               <form onSubmit={handleEvidenceSubmit} className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -303,14 +298,14 @@ export const IsoControlsView: React.FC = () => {
                   value={evTitle}
                   onChange={(e) => setEvTitle(e.target.value)}
                   placeholder="Título de evidencia *"
-                  className="rounded-md border border-slate-300 px-3 py-1.5 text-xs"
+                  className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-xs text-ink"
                 />
                 <input
                   type="text"
                   value={evDesc}
                   onChange={(e) => setEvDesc(e.target.value)}
                   placeholder="Descripción breve"
-                  className="rounded-md border border-slate-300 px-3 py-1.5 text-xs"
+                  className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-xs text-ink"
                 />
                 <div className="flex gap-2">
                   <input
@@ -318,12 +313,12 @@ export const IsoControlsView: React.FC = () => {
                     value={evUrl}
                     onChange={(e) => setEvUrl(e.target.value)}
                     placeholder="URL / Referencia"
-                    className="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-1.5 text-xs"
+                    className="min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-xs text-ink"
                   />
                   <button
                     type="submit"
                     disabled={ctrl.saving}
-                    className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50"
+                    className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-hover"
                   >
                     Agregar
                   </button>
@@ -336,4 +331,3 @@ export const IsoControlsView: React.FC = () => {
     </div>
   );
 };
-

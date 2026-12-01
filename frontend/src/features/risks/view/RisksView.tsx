@@ -1,4 +1,4 @@
-/** Vista MVC de Activos de Informacion y Matriz de Riesgos 5x5 (ISO/IEC 27005). */
+/** Vista MVC de Activos de Informacion y Matriz de Riesgos 5x5 usando tokens globales y SSOT. */
 
 import React, { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
@@ -12,7 +12,6 @@ export const RisksView: React.FC = () => {
   const { catalogs } = useAppContext();
   const ctrl = useRiskController();
 
-  // Estado del formulario Nuevo Activo
   const [assetCode, setAssetCode] = useState("");
   const [assetName, setAssetName] = useState("");
   const [assetDesc, setAssetDesc] = useState("");
@@ -21,7 +20,6 @@ export const RisksView: React.FC = () => {
   const [assetHost, setAssetHost] = useState("");
   const [assetControls, setAssetControls] = useState("A.8.9, A.8.15");
 
-  // Estado del formulario Nuevo Riesgo
   const [riskCode, setRiskCode] = useState("");
   const [riskTitle, setRiskTitle] = useState("");
   const [riskAssetId, setRiskAssetId] = useState<number>(0);
@@ -117,10 +115,10 @@ export const RisksView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-ink">
             Gestión de Activos y Matriz de Riesgos (ISO/IEC 27005)
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-secondary">
             Escalas, umbrales y colores cargados dinámicamente desde el Archivo de la Verdad SSOT.
           </p>
         </div>
@@ -128,7 +126,7 @@ export const RisksView: React.FC = () => {
           <button
             type="button"
             onClick={() => ctrl.setAssetModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-hover"
           >
             <Plus className="h-3.5 w-3.5" />
             Nuevo Activo
@@ -137,7 +135,7 @@ export const RisksView: React.FC = () => {
             type="button"
             onClick={openRiskModal}
             disabled={ctrl.assets.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3 py-1.5 text-xs font-medium text-brand-text hover:bg-brand-hover disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" />
             Registrar Riesgo
@@ -146,24 +144,23 @@ export const RisksView: React.FC = () => {
       </div>
 
       {ctrl.error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
+        <div className="rounded-md border border-danger-border bg-danger-bg px-4 py-2.5 text-xs text-danger-text">
           {ctrl.error}
         </div>
       )}
 
-      {/* Matriz de Calor 5x5 + Inventario de Activos */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-md border border-slate-200 bg-white p-5 lg:col-span-6">
+        <div className="rounded-md border border-line bg-surface p-5 lg:col-span-6">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">Mapa de Calor de Riesgo Residual (5×5)</h3>
-              <p className="text-xs text-slate-500">Eje vertical: Probabilidad (1–5) · Eje horizontal: Impacto (1–5)</p>
+              <h3 className="text-sm font-semibold text-ink">Mapa de Calor de Riesgo Residual (5×5)</h3>
+              <p className="text-xs text-ink-muted">Eje vertical: Probabilidad (1–5) · Eje horizontal: Impacto (1–5)</p>
             </div>
             {ctrl.selectedCell && (
               <button
                 type="button"
                 onClick={() => ctrl.setSelectedCell(null)}
-                className="text-xs text-slate-600 underline"
+                className="text-xs text-brand underline"
               >
                 Limpiar selección
               </button>
@@ -174,7 +171,7 @@ export const RisksView: React.FC = () => {
             <div className="space-y-1.5">
               {likelihoodRows.map((l) => (
                 <div key={l} className="grid grid-cols-6 gap-1.5">
-                  <div className="flex items-center justify-end pr-2 font-mono text-xs text-slate-500">
+                  <div className="flex items-center justify-end pr-2 font-mono text-xs text-ink-muted">
                     P{l}
                   </div>
                   {impactCols.map((im) => {
@@ -188,19 +185,19 @@ export const RisksView: React.FC = () => {
                         type="button"
                         onClick={() => ctrl.setSelectedCell(cell)}
                         className={`flex h-12 flex-col items-center justify-center rounded border text-xs transition-colors ${
-                          selected ? "ring-2 ring-slate-900" : ""
+                          selected ? "ring-2 ring-brand" : ""
                         }`}
                         style={{
-                          backgroundColor: `${cell.color_hex}18`,
-                          borderColor: `${cell.color_hex}55`,
-                          color: "#0F172A",
+                          backgroundColor: `${cell.color_hex}1c`,
+                          borderColor: `${cell.color_hex}60`,
+                          color: "var(--color-text-primary)",
                         }}
                         title={`P${l} × I${im} = ${cell.score} (${cell.level_label})`}
                       >
                         <span className="font-mono text-sm font-semibold tabular-nums">
                           {cell.count > 0 ? cell.count : "·"}
                         </span>
-                        <span className="font-mono text-[10px] text-slate-600 tabular-nums">
+                        <span className="font-mono text-[10px] text-ink-secondary tabular-nums">
                           {cell.score}
                         </span>
                       </button>
@@ -211,7 +208,7 @@ export const RisksView: React.FC = () => {
               <div className="grid grid-cols-6 gap-1.5 pt-1">
                 <div />
                 {impactCols.map((im) => (
-                  <div key={im} className="text-center font-mono text-xs text-slate-500">
+                  <div key={im} className="text-center font-mono text-xs text-ink-muted">
                     I{im}
                   </div>
                 ))}
@@ -220,17 +217,17 @@ export const RisksView: React.FC = () => {
           )}
 
           {ctrl.selectedCell && (
-            <div className="mt-4 rounded border border-slate-200 bg-slate-50 p-3 text-xs">
-              <div className="font-semibold text-slate-800">
+            <div className="mt-4 rounded border border-line bg-surface-muted p-3 text-xs">
+              <div className="font-semibold text-ink">
                 Celda P{ctrl.selectedCell.likelihood} × I{ctrl.selectedCell.impact} (Puntaje{" "}
                 {ctrl.selectedCell.score} · {ctrl.selectedCell.level_label})
               </div>
               {ctrl.selectedCell.risks.length === 0 ? (
-                <p className="mt-1 text-slate-500">Sin riesgos residuales en esta celda.</p>
+                <p className="mt-1 text-ink-muted">Sin riesgos residuales en esta celda.</p>
               ) : (
                 <ul className="mt-1.5 space-y-1">
                   {ctrl.selectedCell.risks.map((rk) => (
-                    <li key={rk.id} className="font-mono text-slate-700">
+                    <li key={rk.id} className="font-mono text-ink-secondary">
                       {rk.code} · {rk.title} ({rk.asset_name})
                     </li>
                   ))}
@@ -240,16 +237,15 @@ export const RisksView: React.FC = () => {
           )}
         </div>
 
-        {/* Inventario de Activos */}
-        <div className="rounded-md border border-slate-200 bg-white p-5 lg:col-span-6">
+        <div className="rounded-md border border-line bg-surface p-5 lg:col-span-6">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-ink">
               Inventario de Activos ({ctrl.assets.length})
             </h3>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-line">
             {ctrl.assets.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="py-6 text-center text-xs text-ink-muted">
                 Registra tu primer activo tecnológico o de información.
               </p>
             ) : (
@@ -257,10 +253,10 @@ export const RisksView: React.FC = () => {
                 <div key={a.id} className="flex items-start justify-between gap-3 py-3 text-xs">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-semibold text-slate-500">{a.code}</span>
-                      <span className="font-semibold text-slate-900">{a.name}</span>
+                      <span className="font-mono font-semibold text-ink-muted">{a.code}</span>
+                      <span className="font-semibold text-ink">{a.name}</span>
                     </div>
-                    <div className="mt-0.5 text-slate-500">
+                    <div className="mt-0.5 text-ink-muted">
                       {a.asset_type.name} · {a.hostname_or_ip || a.environment}
                     </div>
                     {a.iso_controls.length > 0 && (
@@ -268,7 +264,7 @@ export const RisksView: React.FC = () => {
                         {a.iso_controls.map((c) => (
                           <span
                             key={c}
-                            className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-600"
+                            className="rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary"
                           >
                             {c}
                           </span>
@@ -284,17 +280,16 @@ export const RisksView: React.FC = () => {
         </div>
       </div>
 
-      {/* Registro de Riesgos */}
-      <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
-        <div className="border-b border-slate-200 px-4 py-3">
-          <h3 className="text-sm font-semibold text-slate-900">
+      <div className="overflow-hidden rounded-md border border-line bg-surface">
+        <div className="border-b border-line bg-surface-muted px-4 py-3">
+          <h3 className="text-sm font-semibold text-ink">
             Registro de Riesgos ({ctrl.risks.length})
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-line bg-surface-muted text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 <th className="px-4 py-2.5">Código / Escenario</th>
                 <th className="px-4 py-2.5">Activo</th>
                 <th className="px-4 py-2.5">Inherente</th>
@@ -304,19 +299,19 @@ export const RisksView: React.FC = () => {
                 <th className="px-4 py-2.5 text-right">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {ctrl.risks.map((r) => (
-                <tr key={r.id} className="hover:bg-slate-50/70">
+                <tr key={r.id} className="hover:bg-surface-hover">
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-slate-500">{r.code}</span>
-                      <span className="font-medium text-slate-900">{r.title}</span>
+                      <span className="font-mono text-xs font-semibold text-ink-muted">{r.code}</span>
+                      <span className="font-medium text-ink">{r.title}</span>
                     </div>
-                    <div className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+                    <div className="mt-0.5 line-clamp-1 text-xs text-ink-muted">
                       {r.treatment_plan || r.threat_description}
                     </div>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-xs text-slate-700">{r.asset.name}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-xs text-ink-secondary">{r.asset.name}</td>
                   <td className="whitespace-nowrap px-4 py-2.5">
                     <StatusBadge
                       label={`${r.inherent.level_label} (${r.inherent.score})`}
@@ -331,7 +326,7 @@ export const RisksView: React.FC = () => {
                       mono
                     />
                   </td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-xs text-slate-700">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-xs text-ink-secondary">
                     {r.treatment.label}
                   </td>
                   <td className="px-4 py-2.5">
@@ -339,7 +334,7 @@ export const RisksView: React.FC = () => {
                       {r.iso_controls.map((c) => (
                         <span
                           key={c}
-                          className="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700"
+                          className="rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-[11px] text-ink-secondary"
                         >
                           {c}
                         </span>
@@ -350,7 +345,7 @@ export const RisksView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => ctrl.handleDeleteRisk(r.id)}
-                      className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded p-1 text-ink-muted hover:bg-danger-bg hover:text-danger-text"
                       title="Eliminar riesgo"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -363,7 +358,6 @@ export const RisksView: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal Nuevo Activo */}
       <Modal
         open={ctrl.assetModalOpen}
         onClose={() => ctrl.setAssetModalOpen(false)}
@@ -373,31 +367,31 @@ export const RisksView: React.FC = () => {
         <form onSubmit={submitAsset} className="space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-700">Código *</label>
+              <label className="block text-xs font-medium text-ink-secondary">Código *</label>
               <input
                 required
                 value={assetCode}
                 onChange={(e) => setAssetCode(e.target.value)}
                 placeholder="DB-PROD-01"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">Nombre *</label>
+              <label className="block text-xs font-medium text-ink-secondary">Nombre *</label>
               <input
                 required
                 value={assetName}
                 onChange={(e) => setAssetName(e.target.value)}
                 placeholder="Base de Datos PostgreSQL SGSI"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">Tipo de Activo</label>
+              <label className="block text-xs font-medium text-ink-secondary">Tipo de Activo</label>
               <select
                 value={assetType}
                 onChange={(e) => setAssetType(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
               >
                 {catalogs?.asset_types.map((t) => (
                   <option key={t.code} value={t.code}>
@@ -407,11 +401,11 @@ export const RisksView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">Criticidad</label>
+              <label className="block text-xs font-medium text-ink-secondary">Criticidad</label>
               <select
                 value={assetCrit}
                 onChange={(e) => setAssetCrit(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
               >
                 {catalogs?.asset_criticalities.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -423,46 +417,46 @@ export const RisksView: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-700">Hostname / IP</label>
+              <label className="block text-xs font-medium text-ink-secondary">Hostname / IP</label>
               <input
                 value={assetHost}
                 onChange={(e) => setAssetHost(e.target.value)}
                 placeholder="10.0.0.15"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">
+              <label className="block text-xs font-medium text-ink-secondary">
                 Controles ISO (separados por coma)
               </label>
               <input
                 value={assetControls}
                 onChange={(e) => setAssetControls(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm text-ink"
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700">Descripción</label>
+            <label className="block text-xs font-medium text-ink-secondary">Descripción</label>
             <textarea
               rows={2}
               value={assetDesc}
               onChange={(e) => setAssetDesc(e.target.value)}
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+              className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => ctrl.setAssetModalOpen(false)}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700"
+              className="rounded-md border border-line-strong px-3 py-1.5 text-xs font-medium text-ink-secondary"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={ctrl.saving}
-              className="rounded-md bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+              className="rounded-md bg-brand px-4 py-1.5 text-xs font-medium text-brand-text hover:bg-brand-hover"
             >
               {ctrl.saving ? "Guardando..." : "Guardar Activo"}
             </button>
@@ -470,7 +464,6 @@ export const RisksView: React.FC = () => {
         </form>
       </Modal>
 
-      {/* Modal Nuevo Riesgo con Asistente Groq */}
       <Modal
         open={ctrl.riskModalOpen}
         onClose={() => ctrl.setRiskModalOpen(false)}
@@ -481,21 +474,21 @@ export const RisksView: React.FC = () => {
         <form onSubmit={submitRisk} className="space-y-3.5">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700">Código *</label>
+              <label className="block text-xs font-medium text-ink-secondary">Código *</label>
               <input
                 required
                 value={riskCode}
                 onChange={(e) => setRiskCode(e.target.value)}
-                placeholder="RSK-002"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 font-mono text-sm"
+                placeholder="RSK-009"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm text-ink"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-slate-700">Activo afectado *</label>
+              <label className="block text-xs font-medium text-ink-secondary">Activo afectado *</label>
               <select
                 value={riskAssetId || ctrl.assets[0]?.id || ""}
                 onChange={(e) => setRiskAssetId(Number(e.target.value))}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
               >
                 {ctrl.assets.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -507,37 +500,37 @@ export const RisksView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700">Título del riesgo *</label>
+            <label className="block text-xs font-medium text-ink-secondary">Título del riesgo *</label>
             <input
               required
               value={riskTitle}
               onChange={(e) => setRiskTitle(e.target.value)}
               placeholder="Acceso no autorizado por fuerza bruta SSH"
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+              className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-700">Amenaza *</label>
+              <label className="block text-xs font-medium text-ink-secondary">Amenaza *</label>
               <textarea
                 required
                 rows={2}
                 value={threat}
                 onChange={(e) => setThreat(e.target.value)}
                 placeholder="Ataque automatizado contra credenciales administrativas"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">Vulnerabilidad *</label>
+              <label className="block text-xs font-medium text-ink-secondary">Vulnerabilidad *</label>
               <textarea
                 required
                 rows={2}
                 value={vuln}
                 onChange={(e) => setVuln(e.target.value)}
                 placeholder="Ausencia de bloqueo automático y MFA en cuentas privilegiadas"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
               />
             </div>
           </div>
@@ -547,7 +540,7 @@ export const RisksView: React.FC = () => {
               type="button"
               disabled={ctrl.aiLoading || !threat.trim() || !vuln.trim()}
               onClick={triggerAiAssist}
-              className="rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+              className="rounded-md border border-line-strong bg-surface-muted px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-hover disabled:opacity-50"
             >
               {ctrl.aiLoading
                 ? "Evaluando con Groq IA..."
@@ -559,11 +552,11 @@ export const RisksView: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700">Prob. Inherente</label>
+              <label className="block text-xs font-medium text-ink-secondary">Prob. Inherente</label>
               <select
                 value={inhL}
                 onChange={(e) => setInhL(Number(e.target.value))}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-2 py-1.5 text-xs text-ink"
               >
                 {catalogs?.likelihood_scales.map((x) => (
                   <option key={x.score} value={x.score}>
@@ -573,11 +566,11 @@ export const RisksView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">Imp. Inherente</label>
+              <label className="block text-xs font-medium text-ink-secondary">Imp. Inherente</label>
               <select
                 value={inhI}
                 onChange={(e) => setInhI(Number(e.target.value))}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-2 py-1.5 text-xs text-ink"
               >
                 {catalogs?.impact_scales.map((x) => (
                   <option key={x.score} value={x.score}>
@@ -587,11 +580,11 @@ export const RisksView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">Prob. Residual</label>
+              <label className="block text-xs font-medium text-ink-secondary">Prob. Residual</label>
               <select
                 value={resL}
                 onChange={(e) => setResL(Number(e.target.value))}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-2 py-1.5 text-xs text-ink"
               >
                 {catalogs?.likelihood_scales.map((x) => (
                   <option key={x.score} value={x.score}>
@@ -601,11 +594,11 @@ export const RisksView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">Imp. Residual</label>
+              <label className="block text-xs font-medium text-ink-secondary">Imp. Residual</label>
               <select
                 value={resI}
                 onChange={(e) => setResI(Number(e.target.value))}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-2 py-1.5 text-xs text-ink"
               >
                 {catalogs?.impact_scales.map((x) => (
                   <option key={x.score} value={x.score}>
@@ -618,11 +611,11 @@ export const RisksView: React.FC = () => {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-700">Estrategia de Tratamiento</label>
+              <label className="block text-xs font-medium text-ink-secondary">Estrategia de Tratamiento</label>
               <select
                 value={treatment}
                 onChange={(e) => setTreatment(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
               >
                 {catalogs?.risk_treatments.map((t) => (
                   <option key={t.code} value={t.code}>
@@ -632,24 +625,24 @@ export const RisksView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700">
+              <label className="block text-xs font-medium text-ink-secondary">
                 Controles ISO Mitigadores
               </label>
               <input
                 value={riskControls}
                 onChange={(e) => setRiskControls(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 font-mono text-sm text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700">Plan de Tratamiento</label>
+            <label className="block text-xs font-medium text-ink-secondary">Plan de Tratamiento</label>
             <textarea
               rows={2}
               value={plan}
               onChange={(e) => setPlan(e.target.value)}
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+              className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink"
             />
           </div>
 
@@ -657,14 +650,14 @@ export const RisksView: React.FC = () => {
             <button
               type="button"
               onClick={() => ctrl.setRiskModalOpen(false)}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700"
+              className="rounded-md border border-line-strong px-3 py-1.5 text-xs font-medium text-ink-secondary"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={ctrl.saving}
-              className="rounded-md bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+              className="rounded-md bg-brand px-4 py-1.5 text-xs font-medium text-brand-text hover:bg-brand-hover"
             >
               {ctrl.saving ? "Registrando..." : "Guardar Riesgo"}
             </button>
@@ -674,4 +667,3 @@ export const RisksView: React.FC = () => {
     </div>
   );
 };
-

@@ -1,4 +1,4 @@
-/** Vista MVC de Inicio de Sesion: minimalista corporativa sin gradientes ni glassmorphism. */
+/** Vista MVC de Inicio de Sesion: minimalista corporativa usando tokens CSS globales. */
 
 import React from "react";
 import { ShieldCheck } from "lucide-react";
@@ -9,24 +9,24 @@ export const LoginView: React.FC = () => {
   const { email, setEmail, password, setPassword, loading, error, handleSubmit } = useAuthController();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-sm rounded-md border border-slate-200 bg-white p-7">
-        <div className="mb-6 border-b border-slate-200 pb-4">
-          <div className="flex items-center gap-2 text-slate-900">
-            <ShieldCheck className="h-5 w-5 text-slate-800" />
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
+    <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
+      <div className="w-full max-w-sm overflow-hidden rounded-md border border-line-strong bg-surface">
+        <div className="border-b border-sidebar-border bg-sidebar-bg px-6 py-5 text-sidebar-bright">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-brand" />
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-sidebar-muted">
               ISO/IEC 27001:2022
             </span>
           </div>
-          <h1 className="mt-2 text-lg font-semibold text-slate-900">{appConfig.appTitle}</h1>
-          <p className="mt-1 text-xs text-slate-500">
-            Acceso institucional al Sistema de Gestión de Seguridad de la Información · {appConfig.organization}
+          <h1 className="mt-2 text-base font-semibold text-sidebar-bright">{appConfig.appTitle}</h1>
+          <p className="mt-1 text-xs text-sidebar-muted">
+            Acceso institucional al SGSI · {appConfig.organization}
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 p-6">
           <div>
-            <label htmlFor="email" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="email" className="block text-xs font-medium text-ink-secondary">
               Correo institucional
             </label>
             <input
@@ -37,12 +37,12 @@ export const LoginView: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="auditor@organizacion.com"
-              className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="password" className="block text-xs font-medium text-ink-secondary">
               Contraseña
             </label>
             <input
@@ -53,12 +53,12 @@ export const LoginView: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none"
             />
           </div>
 
           {error && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            <div className="rounded-md border border-danger-border bg-danger-bg px-3 py-2 text-xs text-danger-text">
               {error}
             </div>
           )}
@@ -66,7 +66,7 @@ export const LoginView: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+            className="w-full rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-text hover:bg-brand-hover disabled:opacity-50"
           >
             {loading ? "Verificando credenciales..." : "Ingresar al SGSI"}
           </button>
@@ -75,4 +75,3 @@ export const LoginView: React.FC = () => {
     </div>
   );
 };
-

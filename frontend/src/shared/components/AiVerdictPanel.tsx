@@ -1,6 +1,6 @@
 /**
  * Panel reutilizable de Dictamen Tecnico Estructurado (Groq IA).
- * Sigue DESIGN_SYSTEM.md: aspecto de nota tecnica de auditoria, sin burbujas de chat ni brillos.
+ * Usa exclusivamente tokens CSS globales (DESIGN_SYSTEM.md).
  */
 
 import React from "react";
@@ -32,9 +32,9 @@ export const AiVerdictPanel: React.FC<AiVerdictPanelProps> = ({ analysis }) => {
   const entries = Object.entries(analysis.response);
 
   return (
-    <div className="rounded-md border border-slate-200 border-l-4 border-l-slate-800 bg-slate-50/70 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 text-xs text-slate-500">
-        <span className="font-semibold uppercase tracking-wider text-slate-700">
+    <div className="rounded-md border border-line border-l-4 border-l-brand bg-surface-muted p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5 text-xs text-ink-muted">
+        <span className="font-semibold uppercase tracking-wider text-ink">
           Dictamen Técnico · Análisis Asistido
         </span>
         <span className="font-mono tabular-nums">
@@ -48,8 +48,8 @@ export const AiVerdictPanel: React.FC<AiVerdictPanelProps> = ({ analysis }) => {
           if (Array.isArray(value)) {
             return (
               <div key={key}>
-                <div className="text-xs font-semibold text-slate-700">{label}</div>
-                <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-800">
+                <div className="text-xs font-semibold text-ink-secondary">{label}</div>
+                <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-ink">
                   {value.map((item, idx) => (
                     <li key={idx}>{String(item)}</li>
                   ))}
@@ -59,8 +59,8 @@ export const AiVerdictPanel: React.FC<AiVerdictPanelProps> = ({ analysis }) => {
           }
           return (
             <div key={key}>
-              <div className="text-xs font-semibold text-slate-700">{label}</div>
-              <p className="mt-0.5 text-sm leading-relaxed text-slate-800">{String(value)}</p>
+              <div className="text-xs font-semibold text-ink-secondary">{label}</div>
+              <p className="mt-0.5 text-sm leading-relaxed text-ink">{String(value)}</p>
             </div>
           );
         })}
@@ -68,4 +68,3 @@ export const AiVerdictPanel: React.FC<AiVerdictPanelProps> = ({ analysis }) => {
     </div>
   );
 };
-

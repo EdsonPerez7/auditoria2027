@@ -1,0 +1,49 @@
+/* ============================================================================
+ * Archivo de la Verdad del Tema Visual (UI Theme SSOT)
+ * Cambiar estos tokens actualiza TODA la plataforma de forma global.
+ * Regla DESIGN_SYSTEM.md: Estetica corporativa de auditoria (cero glassmorphism,
+ * cero gradientes neon).
+ * ============================================================================ */
+
+:root {
+  /* Superficies y lienzo */
+  --color-canvas: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-overlay: rgba(15, 23, 42, 0.45);
+
+  /* Bordes */
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Tipografia */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  /* Sidebar institucional oscuro */
+  --color-sidebar-bg: #0f172a;
+  --color-sidebar-border: #1e293b;
+  --color-sidebar-hover: #1e293b;
+  --color-sidebar-active-bg: #1e293b;
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-text-muted: #94a3b8;
+  --color-sidebar-text-active: #ffffff;
+
+  /* Color de marca corporativo (Botones primarios, enlaces, graficos, foco) */
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --color-brand-soft: #eff6ff;
+  --color-brand-text: #ffffff;
+
+  /* Acentos tecnicos (telemetria / graficos / terminal) */
+  --color-accent-info: #0369a1;
+  --color-accent-success: #15803d;
+  --color-accent-warning: #b45309;
+  --color-accent-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-terminal-bg: #0f172a;
+  --color-terminal-text: #e2e8f0;
+}
